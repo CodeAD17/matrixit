@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { Header } from './Header';
 import { Hero } from './Hero';
-import { Overview } from './Overview';
-import { VisualMarquee } from './VisualMarquee';
+import { PartnersStrip } from './PartnersStrip';
 import { Services } from './Services';
+import { Overview } from './Overview';
 import { SupportAndSpecs } from './SupportAndSpecs';
 import { WhyAndIndustries } from './WhyAndIndustries';
 import { Contact } from './Contact';
@@ -14,37 +14,27 @@ import { SERVICES } from '@/data/matrix';
 
 export function LandingShell() {
   const [selectedService, setSelectedService] = useState<string>(SERVICES[0].title);
-  const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES[0].id);
+  const [drawerServiceId, setDrawerServiceId] = useState<string | null>(null);
 
-  const jumpToContactWithService = (serviceTitle: string) => {
+  const handleRequestQuote = (serviceTitle: string) => {
     setSelectedService(serviceTitle);
     const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const jumpToServiceCard = (serviceId: string) => {
-    setActiveServiceId(serviceId);
-    const el = document.getElementById('services');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <Overview />
-        <VisualMarquee onJumpToService={jumpToServiceCard} />
+      <main id="main-content">
+        <Hero onOpenServiceById={(id) => setDrawerServiceId(id)} />
+        <PartnersStrip />
         <Services
-          activeId={activeServiceId}
-          onActiveIdChange={setActiveServiceId}
-          onSelectServiceForInquiry={jumpToContactWithService}
+          drawerServiceId={drawerServiceId}
+          onOpenDrawer={setDrawerServiceId}
+          onRequestQuote={handleRequestQuote}
         />
-        <SupportAndSpecs onSelectAmcInquiry={jumpToContactWithService} />
+        <Overview />
+        <SupportAndSpecs onRequestQuote={handleRequestQuote} />
         <WhyAndIndustries />
         <Contact
           selectedService={selectedService}

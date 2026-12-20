@@ -1,208 +1,137 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, ShieldCheck, Wind } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { AMC_TIERS, TRUSTED_BRANDS } from '@/data/matrix';
-import { AmbientNetworkCanvas } from './AmbientNetworkCanvas';
+import { ArrowRight, Check } from '@phosphor-icons/react';
+import { AMC_TIERS } from '@/data/matrix';
 
-export function SupportAndSpecs({
-  onSelectAmcInquiry,
-}: {
-  onSelectAmcInquiry: (serviceTitle: string) => void;
-}) {
+interface SupportAndSpecsProps {
+  onRequestQuote: (serviceTitle: string) => void;
+}
+
+export function SupportAndSpecs({ onRequestQuote }: SupportAndSpecsProps) {
   const [mode, setMode] = useState<'hardware' | 'hvac'>('hardware');
   const plans = AMC_TIERS[mode];
 
   return (
     <section
       id="amc"
-      className="relative overflow-hidden bg-[#07111c] py-24 sm:py-32 text-white"
+      className="scroll-mt-16 bg-surface py-20 sm:py-28 text-ink"
     >
-      {/* Subtle architectural dark grid + live connected-node network canvas */}
-      <div className="arch-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-      <AmbientNetworkCanvas className="opacity-70" />
-      <div
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full opacity-22 blur-[96px] animate-glow-drift"
-        style={{ background: '#699d62' }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-20 -right-24 h-80 w-80 rounded-full opacity-22 blur-[96px] animate-glow-drift-delayed"
-        style={{ background: '#5b8db1' }}
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-mist uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage-400" aria-hidden="true" />
-              Annual Maintenance Contracts
-            </span>
-            <h2 className="font-pixel mt-5 text-[clamp(2rem,3.6vw,3.05rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
-              Protected uptime, year-round.
-            </h2>
-            <p className="mt-4 max-w-[540px] text-[15.5px] leading-[1.6] text-white/70">
-              Compare our IT hardware and air-conditioning AMC options—engineered to prevent unplanned downtime across offices, campuses, and facilities.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="AMC plan category"
-            className="inline-flex w-fit rounded-full border border-white/12 bg-white/[0.05] p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'hardware'}
-              onClick={() => setMode('hardware')}
-              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 ${
-                mode === 'hardware' ? 'text-navy-900' : 'text-white/75 hover:text-white'
-              }`}
-            >
-              {mode === 'hardware' && (
-                <motion.span
-                  layoutId="amc-toggle-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-white"
-                />
-              )}
-              <ShieldCheck className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-              <span className="relative z-10">IT Hardware AMC</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'hvac'}
-              onClick={() => setMode('hvac')}
-              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 ${
-                mode === 'hvac' ? 'text-navy-900' : 'text-white/75 hover:text-white'
-              }`}
-            >
-              {mode === 'hvac' && (
-                <motion.span
-                  layoutId="amc-toggle-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-white"
-                />
-              )}
-              <Wind className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-              <span className="relative z-10">AC &amp; HVAC AMC</span>
-            </button>
-          </div>
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <div className="max-w-[640px]">
+          <h2 className="text-[clamp(1.9rem,3.3vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+            Annual maintenance contracts
+          </h2>
+          <p className="mt-3 text-[16px] leading-[1.6] text-ink-secondary">
+            Compare service coverage for IT hardware fleets and commercial or residential air conditioning systems.
+          </p>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2"
+        {/* Underline tab bar matching Services section */}
+        <div
+          role="tablist"
+          aria-label="AMC category"
+          className="mt-10 flex gap-7 border-b border-border"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'hardware'}
+            onClick={() => setMode('hardware')}
+            className={`-mb-[1px] border-b-2 pb-3 text-[14px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+              mode === 'hardware'
+                ? 'border-sage-600 text-ink'
+                : 'border-transparent text-ink-muted hover:text-ink'
+            }`}
           >
-            {plans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`flex flex-col justify-between rounded-3xl p-8 transition-colors ${
-                  plan.highlighted
-                    ? 'border border-sage-400/40 bg-gradient-to-b from-white/[0.08] to-white/[0.03] shadow-[0_24px_60px_rgba(0,0,0,0.28)]'
-                    : 'border border-white/12 bg-white/[0.03]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1 text-[11.5px] font-medium tracking-[0.04em] uppercase ${
-                        plan.highlighted
-                          ? 'bg-sage-500/20 text-sage-400 border border-sage-400/30'
-                          : 'bg-white/[0.06] text-white/70 border border-white/12'
-                      }`}
-                    >
-                      {plan.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.02em] text-white">
-                    {plan.name}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-white/70">
-                    {plan.summary}
-                  </p>
-
-                  <ul className="mt-7 space-y-3.5 border-t border-white/10 pt-6">
-                    {plan.points.map((point) => (
-                      <li key={point} className="flex items-start gap-3 text-[14px] text-white/86">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-500/20 text-sage-400">
-                          <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-8 pt-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onSelectAmcInquiry(
-                        mode === 'hardware'
-                          ? 'IT Support, Maintenance & Cybersecurity'
-                          : 'Air Conditioning & HVAC Solutions',
-                      )
-                    }
-                    className={`w-full rounded-full px-5 py-3 text-[13.5px] font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 ${
-                      plan.highlighted
-                        ? 'bg-white text-navy-900 hover:bg-mist'
-                        : 'border border-white/20 bg-transparent text-white hover:bg-white/10'
-                    }`}
-                  >
-                    Enquire for {plan.name.split(' ')[0]} plan
-                  </button>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Technical specs note + OEM / material brands strip */}
-        <div className="mt-20 border-t border-white/10 pt-12">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-mono text-[11.5px] tracking-[0.12em] text-steel-200/75 uppercase">
-              OEM Warranty &amp; Material Ecosystem
-            </span>
-            <span className="text-[13px] text-white/55">
-              24 / 22 / 18 Gauge GI · AutoCAD CFM/CMH Duct Design · Cat5e / Cat6 / Cat7 / Fibre
-            </span>
-          </div>
-
-          <div
-            className="marquee-wrap mt-7 overflow-hidden"
-            style={{
-              maskImage:
-                'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
-            }}
+            IT Hardware AMC
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'hvac'}
+            onClick={() => setMode('hvac')}
+            className={`-mb-[1px] border-b-2 pb-3 text-[14px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+              mode === 'hvac'
+                ? 'border-sage-600 text-ink'
+                : 'border-transparent text-ink-muted hover:text-ink'
+            }`}
           >
-            <div className="animate-marquee-fast flex w-max items-center gap-5 will-change-transform">
-              {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((brand, idx) => (
+            AC &amp; HVAC AMC
+          </button>
+        </div>
+
+        {/* Flat architectural 2-column comparison grid with aligned baselines & pinned buttons */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {plans.map((plan) => (
+            <div
+              key={plan.name}
+              className={`flex flex-col rounded-[6px] border p-7 sm:p-9 ${
+                plan.recommended
+                  ? 'border-sage-600/70 bg-canvas'
+                  : 'border-border bg-surface'
+              }`}
+            >
+              {/* Fixed-height header zone so feature lists start at identical Y position */}
+              <div className="flex min-h-[126px] flex-col">
                 <span
-                  key={`${brand}-${idx}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-[13px] font-medium tracking-[0.06em] text-white/75 transition-colors hover:border-sage-400/40 hover:text-white"
+                  className={`w-fit rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] ${
+                    plan.recommended
+                      ? 'bg-sage-100 text-sage-700'
+                      : 'bg-surface-subtle text-ink-secondary'
+                  }`}
                 >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 0 ? 'bg-sage-400/80' : 'bg-steel-400/80'}`}
-                    aria-hidden="true"
-                  />
-                  {brand}
+                  {plan.tag}
                 </span>
-              ))}
+
+                <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-ink">
+                  {plan.name}
+                </h3>
+
+                <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-secondary">
+                  {plan.summary}
+                </p>
+              </div>
+
+              <ul className="mt-7 space-y-3 border-t border-border pt-6 flex-1">
+                {plan.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-[14.5px] leading-[1.5] text-ink-secondary"
+                  >
+                    <Check
+                      size={16}
+                      weight="bold"
+                      className="mt-1 shrink-0 text-sage-600"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 pt-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onRequestQuote(
+                      mode === 'hardware'
+                        ? 'IT Support, Maintenance & Cybersecurity'
+                        : 'Air Conditioning & HVAC Solutions',
+                    )
+                  }
+                  className={`inline-flex whitespace-nowrap items-center gap-2 rounded-[4px] px-5 py-2.5 text-[13.5px] font-medium transition-colors cursor-pointer active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+                    plan.recommended
+                      ? 'bg-navy-800 text-white hover:bg-navy-700'
+                      : 'border border-border-strong bg-surface text-ink hover:bg-surface-subtle'
+                  }`}
+                >
+                  <span>Request a quote</span>
+                  <ArrowRight size={15} weight="regular" aria-hidden="true" />
+                </button>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

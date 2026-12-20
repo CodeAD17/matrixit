@@ -3,17 +3,15 @@
 import { useState, type FormEvent } from 'react';
 import * as Select from '@radix-ui/react-select';
 import {
-  ArrowUpRight,
+  ArrowRight,
+  CaretDown,
   Check,
-  CheckCircle2,
-  ChevronDown,
-  Mail,
+  CheckCircle,
+  EnvelopeSimple,
   MapPin,
   Phone,
-  UserRound,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import { BRAND, SERVICES } from '@/data/matrix';
-import { AmbientNetworkCanvas } from './AmbientNetworkCanvas';
 import { MatrixLogo } from './MatrixLogo';
 
 interface ContactProps {
@@ -23,7 +21,7 @@ interface ContactProps {
 
 const SERVICE_OPTIONS = [
   ...SERVICES.map((s) => s.title),
-  'Turnkey Office Project (IT + Interiors + HVAC)',
+  'Turnkey Office Project (IT, Interiors & HVAC)',
 ];
 
 export function Contact({ selectedService, onServiceChange }: ContactProps) {
@@ -37,7 +35,11 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || (!phone.trim() && !email.trim())) {
-      setError('Please enter your name and at least a phone number or email address.');
+      setError('Enter your name and either a phone number or email address.');
+      return;
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Enter a valid email address.');
       return;
     }
     setError('');
@@ -46,17 +48,17 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
 
   const mailtoHref = (() => {
     const subject = encodeURIComponent(
-      `Inquiry: ${selectedService || 'General Consultation'} — ${name.trim() || 'Website Visitor'}`,
+      `Enquiry: ${selectedService || 'General'} (${name.trim() || 'Website'})`,
     );
     const body = encodeURIComponent(
       [
         `Name: ${name.trim()}`,
         `Phone: ${phone.trim() || 'Not provided'}`,
         `Email: ${email.trim() || 'Not provided'}`,
-        `Service Area: ${selectedService || 'General'}`,
+        `Service division: ${selectedService || 'General'}`,
         '',
-        'Project Details:',
-        message.trim() || 'Requesting a consultation callback.',
+        'Requirement details:',
+        message.trim() || 'Requesting a callback to discuss scope.',
       ].join('\n'),
     );
     return `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
@@ -65,133 +67,103 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#07111c] py-24 sm:py-32 text-white scroll-mt-10"
+      className="scroll-mt-10 bg-navy-900 py-20 sm:py-28 text-white"
     >
-      {/* Subtle animated network + atmospheric glow matching the hero mood */}
-      <div
-        className="pointer-events-none absolute -bottom-32 left-1/4 h-96 w-96 rounded-full opacity-20 blur-[110px] animate-glow-drift"
-        style={{ background: '#699d62' }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 right-1/4 h-96 w-96 rounded-full opacity-20 blur-[110px] animate-glow-drift-delayed"
-        style={{ background: '#5b8db1' }}
-        aria-hidden="true"
-      />
-      <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-      <AmbientNetworkCanvas className="opacity-55" />
-
-      <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
-          {/* Left column: HQ & Direct Contacts */}
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          {/* Left column: Office details & direct contact persons */}
           <div className="lg:col-span-5">
-            <div className="mb-6">
-              <MatrixLogo tone="light" showDescriptor={false} />
-            </div>
+            <MatrixLogo tone="light" showDescriptor={false} />
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-mist uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage-400" aria-hidden="true" />
-              Get in touch
-            </span>
-
-            <h2 className="font-pixel mt-5 text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
-              Plan your next build with us.
+            <h2 className="mt-8 text-[clamp(1.9rem,3.2vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
+              Discuss your project with our Lucknow team
             </h2>
 
-            <p className="mt-4 text-[15px] leading-[1.65] text-white/70">
-              Speak directly with our Lucknow engineering and sales team for custom software, networking audits, AMC coverage, or turnkey workspace execution.
+            <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.62] text-white/75">
+              Reach out for software scoping, network audits, AMC proposals, hardware quotes, or office interior and HVAC site visits.
             </p>
 
-            <div className="mt-9 space-y-5 border-t border-white/12 pt-8">
-              <div className="flex items-start gap-3.5">
-                <MapPin className="mt-1 h-4.5 w-4.5 shrink-0 text-sage-400" strokeWidth={1.7} aria-hidden="true" />
+            <dl className="mt-9 space-y-5 border-t border-white/15 pt-8 text-[14.5px]">
+              <div className="flex items-start gap-3">
+                <MapPin size={18} weight="regular" className="mt-0.5 shrink-0 text-sage-500" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
-                    Head Office
-                  </div>
-                  <div className="mt-0.5 text-[14.5px] leading-[1.55] text-white/90">
-                    {BRAND.address}
-                  </div>
+                  <dt className="text-[12px] font-medium text-white/55">Office address</dt>
+                  <dd className="mt-0.5 text-white/92">{BRAND.address}</dd>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <Phone className="mt-1 h-4.5 w-4.5 shrink-0 text-steel-400" strokeWidth={1.7} aria-hidden="true" />
+              <div className="flex items-start gap-3">
+                <Phone size={18} weight="regular" className="mt-0.5 shrink-0 text-sage-500" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
-                    Primary Desk
-                  </div>
-                  <a
-                    href={BRAND.phoneHref}
-                    className="mt-0.5 inline-block text-[15px] font-medium text-white transition-colors hover:text-sage-400 tabular-nums"
-                  >
-                    {BRAND.phone}
-                  </a>
+                  <dt className="text-[12px] font-medium text-white/55">Primary desk</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={BRAND.phoneHref}
+                      className="font-medium text-white tabular-nums hover:underline underline-offset-4"
+                    >
+                      {BRAND.phone}
+                    </a>
+                  </dd>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <Mail className="mt-1 h-4.5 w-4.5 shrink-0 text-steel-400" strokeWidth={1.7} aria-hidden="true" />
+              <div className="flex items-start gap-3">
+                <EnvelopeSimple size={18} weight="regular" className="mt-0.5 shrink-0 text-sage-500" aria-hidden="true" />
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
-                    Email
-                  </div>
-                  <a
-                    href={BRAND.emailHref}
-                    className="mt-0.5 inline-block text-[15px] font-medium text-white transition-colors hover:text-sage-400"
-                  >
-                    {BRAND.email}
-                  </a>
+                  <dt className="text-[12px] font-medium text-white/55">Email</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={BRAND.emailHref}
+                      className="font-medium text-white hover:underline underline-offset-4"
+                    >
+                      {BRAND.email}
+                    </a>
+                  </dd>
                 </div>
               </div>
-            </div>
+            </dl>
 
-            {/* Direct Contact Persons */}
-            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-9 grid grid-cols-1 gap-4 border-t border-white/15 pt-7 sm:grid-cols-2">
               {BRAND.contacts.map((person) => (
-                <a
-                  key={person.phone}
-                  href={person.href}
-                  className="group rounded-2xl border border-white/12 bg-white/[0.04] p-4 transition-colors hover:border-sage-400/45 hover:bg-white/[0.07]"
-                >
-                  <div className="flex items-center gap-2 text-white/55">
-                    <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.08em]">
-                      Direct Contact
-                    </span>
-                  </div>
-                  <div className="mt-2 text-[14.5px] font-semibold text-white">
+                <div key={person.phone}>
+                  <p className="text-[14.5px] font-semibold text-white">
                     {person.name}
-                  </div>
-                  <div className="mt-0.5 text-[13.5px] text-sage-400 tabular-nums group-hover:underline">
+                  </p>
+                  <a
+                    href={person.href}
+                    className="mt-0.5 inline-block font-mono text-[13.5px] text-white/78 tabular-nums hover:text-white hover:underline underline-offset-4"
+                  >
                     +91 {person.phone}
-                  </div>
-                </a>
+                  </a>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Right column: Inquiry Form with accessible Radix Select */}
+          {/* Right column: crisp flat consultation form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white p-7 text-navy-800 shadow-[0_28px_70px_rgba(0,0,0,0.34)] sm:p-9">
+            <div className="rounded-[6px] bg-surface p-6 text-ink sm:p-9">
               {submitted ? (
-                <div className="py-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-100 text-sage-600">
-                    <CheckCircle2 className="h-6 w-6" strokeWidth={1.8} />
-                  </div>
-                  <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-navy-800">
-                    Inquiry draft ready
+                <div className="py-4">
+                  <CheckCircle
+                    size={36}
+                    weight="regular"
+                    className="text-sage-600"
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-ink">
+                    Enquiry ready to send
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-muted">
-                    Thank you, <span className="font-semibold text-navy-800">{name}</span>. Click below to open your pre-filled inquiry email to <span className="font-medium text-navy-800">{BRAND.email}</span>, or reach our Lucknow desk directly on <a href={BRAND.phoneHref} className="font-medium text-sage-600 underline">{BRAND.phone}</a>.
+                  <p className="mt-2 max-w-[48ch] text-[15px] leading-[1.6] text-ink-secondary">
+                    Thank you, <span className="font-semibold text-ink">{name}</span>. Open the pre-filled email draft below to send this enquiry to {BRAND.email}, or call {BRAND.phone}.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-navy-700"
+                      className="inline-flex whitespace-nowrap items-center gap-2 rounded-[4px] bg-navy-800 px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-navy-700"
                     >
                       <span>Open email draft</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowRight size={15} weight="regular" aria-hidden="true" />
                     </a>
                     <button
                       type="button"
@@ -202,26 +174,26 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                         setEmail('');
                         setMessage('');
                       }}
-                      className="rounded-full border border-navy-800/15 px-5 py-3 text-[13.5px] font-medium text-navy-800 transition-colors hover:bg-ivory cursor-pointer"
+                      className="text-[13.5px] font-medium text-ink-secondary underline underline-offset-4 hover:text-ink cursor-pointer"
                     >
-                      Edit / start new
+                      Edit details
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
-                    <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-navy-800">
-                      Request a consultation
+                    <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                      Request a quote
                     </h3>
-                    <p className="mt-1 text-[13.5px] text-muted">
-                      Share your requirement and we&apos;ll help scope the right solution across software, IT, or infrastructure.
+                    <p className="mt-1 text-[14px] text-ink-muted">
+                      Fields marked with * are required.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-[12.5px] font-semibold text-navy-800">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-name" className="text-[13px] font-medium text-ink">
                         Full name *
                       </label>
                       <input
@@ -231,11 +203,12 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="mt-1.5 w-full rounded-xl border border-navy-800/14 bg-ivory/70 px-3.5 py-2.5 text-[14px] text-navy-800 placeholder:text-navy-800/38 transition-colors focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/20"
+                        className="w-full rounded-[4px] border border-border-strong bg-surface px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="contact-phone" className="block text-[12.5px] font-semibold text-navy-800">
+
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-phone" className="text-[13px] font-medium text-ink">
                         Phone number
                       </label>
                       <input
@@ -244,14 +217,14 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXXXXXXX"
-                        className="mt-1.5 w-full rounded-xl border border-navy-800/14 bg-ivory/70 px-3.5 py-2.5 text-[14px] text-navy-800 placeholder:text-navy-800/38 transition-colors focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/20"
+                        className="w-full rounded-[4px] border border-border-strong bg-surface px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-email" className="block text-[12.5px] font-semibold text-navy-800">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-email" className="text-[13px] font-medium text-ink">
                         Work email
                       </label>
                       <input
@@ -259,50 +232,44 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
-                        className="mt-1.5 w-full rounded-xl border border-navy-800/14 bg-ivory/70 px-3.5 py-2.5 text-[14px] text-navy-800 placeholder:text-navy-800/38 transition-colors focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/20"
+                        placeholder="name@company.com"
+                        className="w-full rounded-[4px] border border-border-strong bg-surface px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30"
                       />
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="contact-service"
-                        className="block text-[12.5px] font-semibold text-navy-800"
-                      >
-                        Service vertical
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-service" className="text-[13px] font-medium text-ink">
+                        Service division
                       </label>
-                      <Select.Root
-                        value={selectedService}
-                        onValueChange={onServiceChange}
-                      >
+                      <Select.Root value={selectedService} onValueChange={onServiceChange}>
                         <Select.Trigger
                           id="contact-service"
-                          aria-label="Service vertical"
-                          className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-navy-800/14 bg-ivory/70 px-3.5 py-2.5 text-left text-[14px] text-navy-800 transition-colors focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/20 cursor-pointer"
+                          aria-label="Service division"
+                          className="flex w-full items-center justify-between gap-2 rounded-[4px] border border-border-strong bg-surface px-3.5 py-2.5 text-left text-[14px] text-ink transition-colors focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30 cursor-pointer"
                         >
                           <span className="truncate">
                             <Select.Value placeholder="Choose a service" />
                           </span>
                           <Select.Icon>
-                            <ChevronDown className="h-4 w-4 shrink-0 text-navy-800/55" />
+                            <CaretDown size={15} weight="regular" className="shrink-0 text-ink-muted" />
                           </Select.Icon>
                         </Select.Trigger>
                         <Select.Portal>
                           <Select.Content
                             position="popper"
-                            sideOffset={6}
-                            className="z-50 max-h-72 w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-navy-800/12 bg-white p-1 shadow-[0_20px_50px_rgba(5,12,21,0.22)]"
+                            sideOffset={4}
+                            className="z-50 max-h-72 w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[4px] border border-border-strong bg-surface p-1 shadow-[0_12px_32px_rgba(14,32,52,0.16)]"
                           >
-                            <Select.Viewport className="p-0.5">
+                            <Select.Viewport>
                               {SERVICE_OPTIONS.map((opt) => (
                                 <Select.Item
                                   key={opt}
                                   value={opt}
-                                  className="relative flex cursor-pointer select-none items-center rounded-lg py-2 pl-3 pr-8 text-[13.5px] text-navy-800 outline-none data-[highlighted]:bg-ice-100 data-[highlighted]:text-navy-900"
+                                  className="relative flex cursor-pointer select-none items-center rounded-[3px] py-2 pl-3 pr-8 text-[13.5px] text-ink outline-none data-[highlighted]:bg-surface-subtle"
                                 >
                                   <Select.ItemText>{opt}</Select.ItemText>
                                   <Select.ItemIndicator className="absolute right-2.5 flex items-center text-sage-600">
-                                    <Check className="h-3.5 w-3.5" />
+                                    <Check size={14} weight="bold" />
                                   </Select.ItemIndicator>
                                 </Select.Item>
                               ))}
@@ -313,8 +280,8 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-message" className="block text-[12.5px] font-semibold text-navy-800">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-message" className="text-[13px] font-medium text-ink">
                       Project details
                     </label>
                     <textarea
@@ -322,8 +289,8 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Briefly describe your software, networking, AMC, procurement, interior, or HVAC requirement..."
-                      className="mt-1.5 w-full resize-none rounded-xl border border-navy-800/14 bg-ivory/70 px-3.5 py-2.5 text-[14px] text-navy-800 placeholder:text-navy-800/38 transition-colors focus:border-sage-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500/20"
+                      placeholder="Briefly describe your software, networking, AMC, hardware, interior, or HVAC requirement."
+                      className="w-full resize-none rounded-[4px] border border-border-strong bg-surface px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30"
                     />
                   </div>
 
@@ -333,16 +300,16 @@ export function Contact({ selectedService, onServiceChange }: ContactProps) {
                     </p>
                   )}
 
-                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-navy-800 px-7 py-3 text-[14px] font-semibold text-white transition-all hover:bg-navy-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2"
+                      className="inline-flex whitespace-nowrap items-center gap-2 rounded-[4px] bg-navy-800 px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-navy-700 active:translate-y-[1px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2"
                     >
-                      <span>Prepare inquiry</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span>Prepare enquiry</span>
+                      <ArrowRight size={15} weight="regular" aria-hidden="true" />
                     </button>
-                    <span className="text-[12px] text-muted">
-                      Or call directly: <a href={BRAND.phoneHref} className="font-medium text-navy-800 hover:underline tabular-nums">{BRAND.phone}</a>
+                    <span className="text-[13px] text-ink-muted">
+                      Desk: <a href={BRAND.phoneHref} className="font-medium text-ink tabular-nums hover:underline">{BRAND.phone}</a>
                     </span>
                   </div>
                 </form>
