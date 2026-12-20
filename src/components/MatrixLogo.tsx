@@ -1,3 +1,5 @@
+'use client';
+
 interface MatrixMarkProps {
   className?: string;
   strokeColor?: string;
@@ -41,50 +43,42 @@ export function MatrixMark({
 interface MatrixLogoProps {
   tone?: 'dark' | 'light';
   showDescriptor?: boolean;
-  compact?: boolean;
   className?: string;
 }
 
 export function MatrixLogo({
   tone = 'dark',
   showDescriptor = true,
-  compact = false,
   className = '',
 }: MatrixLogoProps) {
   const isLight = tone === 'light';
-  const strokeColor = isLight ? '#0E2034' : '#FFFFFF';
+  const strokeColor = isLight ? '#07121F' : '#F7F8F6';
   const titleColor = isLight ? 'text-white' : 'text-navy-800';
-  const subColor = isLight ? 'text-white/80' : 'text-ink-secondary';
-  const descColor = isLight ? 'text-white/60' : 'text-ink-muted';
-
-  if (compact) {
-    return (
-      <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-        <MatrixMark className="h-8 w-8 shrink-0" strokeColor={strokeColor} tone={tone} />
-        <span className="flex flex-col leading-none">
-          <span className={`text-[15px] font-bold tracking-[0.06em] ${titleColor}`}>
-            MATRIX
-          </span>
-          <span className={`mt-[2px] text-[8.5px] font-semibold tracking-[0.21em] ${subColor}`}>
-            IT SOLUTIONS
-          </span>
-        </span>
-      </span>
-    );
-  }
+  const subColor = isLight ? 'text-mist/90' : 'text-navy-800/90';
+  const descColor = isLight ? 'text-steel-200/70' : 'text-navy-800/65';
 
   return (
-    <div className={`inline-flex items-center gap-3.5 select-none ${className}`}>
-      <MatrixMark className="h-11 w-11 shrink-0" strokeColor={strokeColor} tone={tone} />
+    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+      <MatrixMark
+        className="h-11 w-11 shrink-0"
+        strokeColor={strokeColor}
+        tone={tone}
+      />
       <div className="flex flex-col leading-none">
-        <span className={`text-[1.45rem] font-bold tracking-[0.06em] ${titleColor}`}>
+        <span
+          className={`text-[1.4rem] font-extrabold tracking-[0.06em] ${titleColor}`}
+        >
           MATRIX
         </span>
-        <span className={`mt-1 text-[0.72rem] font-semibold tracking-[0.24em] ${subColor}`}>
+        <span
+          className={`mt-0.5 text-[0.72rem] font-semibold tracking-[0.23em] ${subColor}`}
+        >
           IT SOLUTIONS
         </span>
         {showDescriptor && (
-          <span className={`mt-1.5 text-[0.55rem] font-medium tracking-[0.14em] uppercase ${descColor}`}>
+          <span
+            className={`mt-1 text-[0.52rem] font-medium tracking-[0.14em] uppercase ${descColor}`}
+          >
             Comprehensive IT Services &amp; Sales
           </span>
         )}

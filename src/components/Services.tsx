@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, X } from '@phosphor-icons/react';
+import { useMemo, useState } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   SERVICES,
@@ -11,26 +11,15 @@ import {
 } from '@/data/matrix';
 
 interface ServicesProps {
-  drawerServiceId: string | null;
-  onOpenDrawer: (id: string | null) => void;
-  onRequestQuote: (serviceTitle: string) => void;
+  activeId: string;
+  onActiveIdChange: (id: string) => void;
+  onSelectServiceForInquiry: (serviceTitle: string) => void;
 }
 
-const BENTO_SPANS = [
-  'lg:col-span-7',
-  'lg:col-span-5',
-  'lg:col-span-5',
-  'lg:col-span-7',
-  'lg:col-span-7',
-  'lg:col-span-5',
-  'lg:col-span-5',
-  'lg:col-span-7',
-];
-
 export function Services({
-  drawerServiceId,
-  onOpenDrawer,
-  onRequestQuote,
+  activeId,
+  onActiveIdChange,
+  onSelectServiceForInquiry,
 }: ServicesProps) {
   const [group, setGroup] = useState<'all' | ServiceGroup>('all');
 
@@ -39,248 +28,309 @@ export function Services({
     return SERVICES.filter((s) => s.group === group);
   }, [group]);
 
-  const activeService: ServiceItem | null = useMemo(
-    () => SERVICES.find((s) => s.id === drawerServiceId) ?? null,
-    [drawerServiceId],
-  );
+  const activeService: ServiceItem =
+    filtered.find((s) => s.id === activeId) ?? filtered[0];
 
-  useEffect(() => {
-    if (!activeService) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onOpenDrawer(null);
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeService, onOpenDrawer]);
+  const handleGroupChange = (nextGroup: 'all' | ServiceGroup) => {
+    setGroup(nextGroup);
+    const nextList =
+      nextGroup === 'all'
+        ? SERVICES
+        : SERVICES.filter((s) => s.group === nextGroup);
+    if (!nextList.some((s) => s.id === activeId) && nextList[0]) {
+      onActiveIdChange(nextList[0].id);
+    }
+  };
 
   return (
     <section
       id="services"
-      className="scroll-mt-16 bg-canvas py-20 sm:py-28 text-ink"
+      className="relative bg-white py-24 sm:py-32 text-navy-800 border-t border-navy-800/8"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-        {/* Stacked, focused header (no eyebrow spam, no split filler paragraph) */}
-        <div className="max-w-[680px]">
-          <h2 className="text-[clamp(1.9rem,3.3vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-            Eight service divisions
-          </h2>
-          <p className="mt-3 text-[16px] leading-[1.6] text-ink-secondary">
-            Select any division to view deliverables, technical standards, and supported hardware.
-          </p>
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+          <div className="max-w-[500px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-navy-800/12 bg-ivory px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-navy-800/80 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-steel-500" aria-hidden="true" />
+              Eight Core Verticals
+            </span>
+            <h2 className="font-pixel mt-5 text-[clamp(2rem,3.5vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em] text-navy-800">
+              Complete capabilities.
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-[1.6] text-muted">
+              Explore every technology, digital growth, procurement, interior, and climate-control service delivered under Matrix IT Solutions.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter service verticals"
+            className="flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-navy-800/10 bg-ivory p-1.5 sm:flex-nowrap sm:rounded-full shrink-0"
+          >
+            {SERVICE_GROUPS.map((tab) => {
+              const selected = group === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={selected}
+                  type="button"
+                  onClick={() => handleGroupChange(tab.id)}
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+                    selected
+                      ? 'text-white'
+                      : 'text-navy-800/75 hover:text-navy-800'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="service-filter-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-navy-800"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Clean underline category filter tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter service divisions"
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-b border-border"
-        >
-          {SERVICE_GROUPS.map((tab) => {
-            const selected = group === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                onClick={() => setGroup(tab.id)}
-                className={`relative -mb-[1px] whitespace-nowrap border-b-2 pb-3 text-[14px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
-                  selected
-                    ? 'border-sage-600 text-ink'
-                    : 'border-transparent text-ink-muted hover:text-ink'
-                }`}
+        <div className="mt-12 hidden lg:grid lg:grid-cols-12 lg:gap-10 items-start">
+          <div className="lg:col-span-5 flex flex-col gap-1.5">
+            {filtered.map((item) => {
+              const isActive = item.id === activeService.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onActiveIdChange(item.id)}
+                  className={`group relative flex w-full items-start justify-between gap-4 rounded-2xl border px-4 py-4.5 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
+                    isActive
+                      ? 'border-navy-800/10 bg-ivory shadow-[0_6px_20px_rgba(16,38,62,0.045)]'
+                      : 'border-transparent hover:border-navy-800/8 hover:bg-ivory/55'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      className="absolute left-0 top-3.5 bottom-3.5 w-[3px] rounded-full bg-sage-500"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="flex items-start gap-3.5 pl-1.5">
+                    <span
+                      className={`font-mono mt-0.5 text-[12px] font-semibold tabular-nums transition-colors ${
+                        isActive ? 'text-sage-600' : 'text-navy-800/40 group-hover:text-navy-800/65'
+                      }`}
+                    >
+                      {item.number}
+                    </span>
+                    <div>
+                      <h3
+                        className={`text-[15.5px] font-semibold leading-snug tracking-[-0.01em] transition-colors ${
+                          isActive ? 'text-navy-800' : 'text-navy-800/80 group-hover:text-navy-800'
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-[13px] leading-[1.45] text-muted">
+                        {item.tagline}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className={`mt-1 h-4 w-4 shrink-0 transition-all ${
+                      isActive
+                        ? 'translate-x-0 text-sage-600 opacity-100'
+                        : '-translate-x-1 text-navy-800/40 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="lg:col-span-7 lg:sticky lg:top-24">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={activeService.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden rounded-3xl border border-navy-800/10 bg-ivory shadow-[0_18px_50px_rgba(16,38,62,0.06)]"
               >
-                {tab.label}
-              </button>
-            );
-          })}
+                <div className="relative aspect-[16/8.2] w-full overflow-hidden bg-navy-900">
+                  <motion.img
+                    key={activeService.image}
+                    src={activeService.image}
+                    alt={activeService.imageAlt}
+                    initial={{ scale: 1.07, opacity: 0.7 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(7,17,28,0.82) 0%, rgba(7,17,28,0.22) 55%, rgba(7,17,28,0.06) 100%)',
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                    <div>
+                      <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] text-sage-400 uppercase">
+                        Service {activeService.number} / 08
+                      </span>
+                      <h3 className="mt-1 text-[23px] font-semibold leading-tight tracking-[-0.02em] text-white">
+                        {activeService.title}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-7 sm:p-8">
+                  <p className="text-[15px] leading-[1.65] text-navy-800/82">
+                    {activeService.description}
+                  </p>
+
+                  {activeService.metaNote && (
+                    <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-steel-500/20 bg-ice-100 px-3.5 py-1 text-[12px] font-medium text-navy-800/85">
+                      <span className="h-1.5 w-1.5 rounded-full bg-steel-500" aria-hidden="true" />
+                      {activeService.metaNote}
+                    </div>
+                  )}
+
+                  <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-navy-800/10 pt-6 sm:grid-cols-2">
+                    {activeService.highlights.map((h) => (
+                      <div key={h.label} className="flex items-start gap-2.5">
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-500"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <div className="text-[13.5px] font-semibold text-navy-800">
+                            {h.label}
+                          </div>
+                          <div className="mt-0.5 text-[12.8px] leading-[1.48] text-muted">
+                            {h.detail}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-navy-800/10 pt-5">
+                    <span className="text-[12.5px] text-muted">
+                      Tailored scope &amp; deployment across Lucknow &amp; PAN-India projects
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onSelectServiceForInquiry(activeService.title)}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-navy-800 px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-navy-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
+                    >
+                      <span>Request quote</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* Asymmetric photographic grid (exact cell counts, zero empty gaps) */}
-        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-12">
-          {filtered.map((item, idx) => {
-            const spanClass =
-              group === 'all' ? BENTO_SPANS[idx] ?? 'lg:col-span-6' : 'lg:col-span-6';
-            const isWide = group === 'all' && spanClass === 'lg:col-span-7';
+        <div className="mt-10 flex flex-col gap-3 lg:hidden">
+          {filtered.map((item) => {
+            const open = item.id === activeService.id;
             return (
-              <article
+              <div
                 key={item.id}
-                className={`group flex flex-col ${spanClass}`}
+                className="overflow-hidden rounded-2xl border border-navy-800/10 bg-ivory"
               >
                 <button
                   type="button"
-                  onClick={() => onOpenDrawer(item.id)}
-                  className="flex h-full w-full flex-col text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 rounded-[6px]"
+                  onClick={() => onActiveIdChange(item.id)}
+                  aria-expanded={open}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <div
-                    className={`relative w-full overflow-hidden rounded-[6px] border border-border bg-surface-subtle ${
-                      isWide ? 'aspect-[16/9]' : 'aspect-[16/10]'
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-
-                  <div className="mt-4 flex flex-1 flex-col justify-between border-t border-border pt-3.5">
+                  <div className="flex items-start gap-3">
+                    <span className="font-mono mt-0.5 text-[12px] font-semibold text-sage-600">
+                      {item.number}
+                    </span>
                     <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-[12px] font-medium text-sage-700 tabular-nums">
-                          {item.number}
-                        </span>
-                        <ArrowUpRight
-                          size={16}
-                          weight="regular"
-                          className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <h3 className="mt-1.5 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-ink group-hover:text-sage-700 transition-colors">
+                      <h3 className="text-[15px] font-semibold text-navy-800 leading-snug">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 max-w-[54ch] text-[14.5px] leading-[1.58] text-ink-secondary">
-                        {item.summary}
+                      <p className="mt-0.5 text-[12.5px] text-muted">
+                        {item.tagline}
                       </p>
                     </div>
-
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-muted group-hover:text-ink">
-                      <span>View deliverables</span>
-                      <ArrowRight size={14} weight="regular" aria-hidden="true" />
-                    </span>
                   </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-navy-800/60 transition-transform duration-200 ${
+                      open ? 'rotate-180 text-sage-600' : ''
+                    }`}
+                  />
                 </button>
-              </article>
+
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-navy-800/10 px-5 pb-5 pt-4">
+                        <div className="aspect-[16/9] overflow-hidden rounded-xl bg-navy-900">
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <p className="mt-4 text-[14px] leading-[1.6] text-navy-800/82">
+                          {item.description}
+                        </p>
+                        {item.metaNote && (
+                          <p className="mt-3 rounded-lg bg-ice-100 px-3 py-1.5 text-[12px] font-medium text-navy-800/80">
+                            {item.metaNote}
+                          </p>
+                        )}
+                        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          {item.highlights.map((h) => (
+                            <div key={h.label} className="flex items-start gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage-500" />
+                              <div>
+                                <div className="text-[13px] font-semibold text-navy-800">
+                                  {h.label}
+                                </div>
+                                <div className="text-[12.5px] leading-[1.45] text-muted">
+                                  {h.detail}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectServiceForInquiry(item.title)}
+                          className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-navy-800 px-5 py-2.5 text-[13px] font-medium text-white"
+                        >
+                          <span>Request quote</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
         </div>
       </div>
-
-      {/* Accessible slide-over specification drawer */}
-      <AnimatePresence>
-        {activeService && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-drawer-title"
-            className="fixed inset-0 z-50 flex justify-end"
-          >
-            <motion.button
-              type="button"
-              aria-label="Close service details"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => onOpenDrawer(null)}
-              className="fixed inset-0 bg-navy-950/45 cursor-pointer"
-            />
-
-            <motion.aside
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex h-full w-full max-w-[620px] flex-col overflow-y-auto border-l border-border bg-surface text-ink"
-            >
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface/95 px-6 py-4 backdrop-blur-sm">
-                <span className="font-mono text-[12px] font-medium text-sage-700 tabular-nums">
-                  Division {activeService.number} / 08
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onOpenDrawer(null)}
-                  aria-label="Close details panel"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-border text-ink transition-colors hover:bg-surface-subtle cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
-                >
-                  <X size={18} weight="regular" />
-                </button>
-              </div>
-
-              <div className="p-6 sm:p-8 flex-1">
-                <div className="aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-border bg-surface-subtle">
-                  <img
-                    src={activeService.image}
-                    alt={activeService.imageAlt}
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-
-                <h3
-                  id="service-drawer-title"
-                  className="mt-6 text-[24px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[28px]"
-                >
-                  {activeService.title}
-                </h3>
-
-                <p className="mt-3 text-[15px] leading-[1.65] text-ink-secondary">
-                  {activeService.description}
-                </p>
-
-                {activeService.specNote && (
-                  <p className="mt-4 border-l-2 border-sage-600 pl-3.5 text-[13.5px] font-medium text-ink">
-                    {activeService.specNote}
-                  </p>
-                )}
-
-                <div className="mt-8 border-t border-border pt-6">
-                  <h4 className="text-[13px] font-semibold text-ink">
-                    Included capabilities
-                  </h4>
-                  <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-                    {activeService.highlights.map((h) => (
-                      <li key={h.label} className="flex items-start gap-2.5">
-                        <Check
-                          size={16}
-                          weight="bold"
-                          className="mt-0.5 shrink-0 text-sage-600"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-[14px] font-semibold text-ink">
-                            {h.label}
-                          </p>
-                          <p className="mt-0.5 text-[13px] leading-[1.5] text-ink-muted">
-                            {h.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-border bg-surface px-6 py-4 sm:px-8">
-                <button
-                  type="button"
-                  onClick={() => onOpenDrawer(null)}
-                  className="text-[13.5px] font-medium text-ink-muted hover:text-ink cursor-pointer"
-                >
-                  Back to overview
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const title = activeService.title;
-                    onOpenDrawer(null);
-                    onRequestQuote(title);
-                  }}
-                  className="inline-flex whitespace-nowrap items-center gap-2 rounded-[4px] bg-navy-800 px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-navy-700 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
-                >
-                  <span>Request a quote</span>
-                  <ArrowRight size={15} weight="regular" aria-hidden="true" />
-                </button>
-              </div>
-            </motion.aside>
-          </div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

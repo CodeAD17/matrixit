@@ -1,153 +1,193 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { ArrowRight } from '@phosphor-icons/react';
-import { AnimatePresence, motion } from 'motion/react';
-import { BRAND, HERO_FRAMES } from '@/data/matrix';
+import { useRef, useState } from 'react';
+import {
+  ArrowDown,
+  Building2,
+  Cpu,
+  Layers,
+  Pause,
+  Play,
+  ShieldCheck,
+} from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { HeroWaveShader } from './HeroWaveShader';
+import { MatrixGlyphField } from './MatrixGlyphField';
+import { MatrixMark } from './MatrixLogo';
+import { BRAND, HERO_METRICS } from '@/data/matrix';
 
-interface HeroProps {
-  onOpenServiceById: (id: string) => void;
-}
+const METRIC_ICONS = {
+  layers: Layers,
+  shield: ShieldCheck,
+  cpu: Cpu,
+  building: Building2,
+} as const;
 
-export function Hero({ onOpenServiceById }: HeroProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+export function Hero() {
   const [paused, setPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (paused) return;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
 
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_FRAMES.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
-  const active = HERO_FRAMES[activeIndex];
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.12]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const metricY = useTransform(scrollYProgress, [0, 1], [0, -20]);
 
   return (
     <section
+      ref={sectionRef}
       id="top"
-      className="relative bg-canvas text-ink"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-navy-950 text-white"
     >
-      <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[calc(100dvh-68px)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-10 lg:py-12">
-        {/* Left editorial copy column (max 4 elements) */}
-        <div className="flex flex-col items-start lg:col-span-5">
-          <p className="font-mono text-[12px] font-medium tracking-[0.14em] text-sage-700 uppercase">
-            {BRAND.city}
-          </p>
-
-          <h1 className="mt-4 max-w-[15ch] text-balance text-[clamp(2.35rem,4.3vw,3.9rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-            Software, networks, and workspaces built by one team.
-          </h1>
-
-          <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.62] text-ink-secondary">
-            {BRAND.name} handles custom software, structured cabling, hardware AMC, modular interiors, and HVAC contracting from Rajajipuram, Lucknow.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a
-              href="#services"
-              className="inline-flex whitespace-nowrap items-center justify-center rounded-[4px] bg-navy-800 px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-navy-700 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 focus-visible:ring-offset-2"
-            >
-              Explore services
-            </a>
-            <a
-              href="#contact"
-              className="group inline-flex whitespace-nowrap items-center gap-1.5 text-[14px] font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-sage-600 hover:text-sage-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 rounded-[4px]"
-            >
-              <span>Request a quote</span>
-              <ArrowRight
-                size={15}
-                weight="regular"
-                className="transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
-        </div>
-
-        {/* Right full-height architectural photography switcher */}
+      <motion.div
+        style={{ scale: bgScale }}
+        className="pointer-events-none absolute inset-0 origin-center will-change-transform"
+        aria-hidden="true"
+      >
+        <HeroWaveShader paused={paused} />
         <div
-          className="lg:col-span-7"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(220,232,240,0.03) 0%, rgba(6,14,24,0.06) 40%, rgba(4,10,18,0.34) 76%, rgba(4,9,16,0.82) 100%)',
+          }}
+        />
+        <div className="matrix-grain absolute inset-0 opacity-20" />
+      </motion.div>
+
+      <MatrixGlyphField paused={paused} />
+
+      <div
+        className={`pointer-events-none absolute left-[-6%] top-[36%] h-64 w-64 rounded-full bg-sage-500/25 blur-[90px] ${
+          paused ? '' : 'animate-glow-drift'
+        }`}
+        aria-hidden="true"
+      />
+      <div
+        className={`pointer-events-none absolute right-[-6%] top-[34%] h-64 w-64 rounded-full bg-steel-500/25 blur-[90px] ${
+          paused ? '' : 'animate-glow-drift-delayed'
+        }`}
+        aria-hidden="true"
+      />
+
+      <div className="h-24 shrink-0 sm:h-28" aria-hidden="true" />
+
+      <motion.div
+        style={{ y: copyY, opacity: copyOpacity }}
+        className="relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center px-5 pt-4 pb-10 text-center will-change-transform sm:px-8 sm:pt-10"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-[#0c1724]/88 py-1.5 pl-2 pr-4 shadow-[0_10px_28px_rgba(4,10,18,0.38)] backdrop-blur-md"
         >
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-border bg-navy-900 sm:aspect-[16/10] lg:aspect-[16/11]">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={active.id}
-                src={active.image}
-                alt={active.alt}
-                initial={{ opacity: 0.25, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full object-cover object-center"
-              />
-            </AnimatePresence>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white">
+            <MatrixMark className="h-[18px] w-[18px]" strokeColor="#FFFFFF" tone="dark" />
+          </span>
+          <span className="text-[12.5px] font-semibold tracking-[0.02em] text-white">
+            {BRAND.name}
+          </span>
+          <span className="h-3 w-px bg-white/22" aria-hidden="true" />
+          <span className="hidden text-[12px] font-medium text-sage-400 sm:inline">
+            IT &amp; Infrastructure · Lucknow
+          </span>
+          <span className="text-[12px] font-medium text-sage-400 sm:hidden">
+            Lucknow
+          </span>
+        </motion.div>
 
-            {/* Restrained bottom scrim for legible photo caption */}
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
-              style={{
-                background:
-                  'linear-gradient(to top, rgba(10,24,38,0.88) 0%, rgba(10,24,38,0.42) 60%, transparent 100%)',
-              }}
-              aria-hidden="true"
-            />
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="font-pixel text-[clamp(2.3rem,5.7vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-white [text-shadow:0_8px_40px_rgba(4,10,18,0.52)]"
+        >
+          Intelligent systems
+          <br />
+          built for growth.
+        </motion.h1>
 
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-              <button
-                type="button"
-                onClick={() => onOpenServiceById(active.id)}
-                className="group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[4px] cursor-pointer"
-              >
-                <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-white/75">
-                  {active.code} / 04 · {active.label}
-                </span>
-                <p className="mt-1 max-w-[46ch] text-[14px] font-medium leading-snug text-white group-hover:underline underline-offset-4 sm:text-[15px]">
-                  {active.caption}
-                </p>
-              </button>
-            </div>
-          </div>
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 max-w-[640px] text-balance text-[15.5px] font-normal leading-[1.58] text-white/88 sm:text-[17px]"
+        >
+          Matrix IT Solutions delivers custom software, enterprise integration, structured cabling, hardware AMC, and turnkey workspaces under one roof.
+        </motion.p>
 
-          {/* Flat hairline discipline selector below image */}
-          <div
-            role="tablist"
-            aria-label="Featured capabilities"
-            className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4"
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8"
+        >
+          <a
+            href="#services"
+            className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-navy-800 shadow-[0_14px_34px_rgba(4,10,18,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
           >
-            {HERO_FRAMES.map((frame, idx) => {
-              const selected = idx === activeIndex;
-              return (
-                <button
-                  key={frame.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`group flex flex-col border-t-2 pt-2.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 ${
-                    selected
-                      ? 'border-sage-600 text-ink'
-                      : 'border-border text-ink-muted hover:border-border-strong hover:text-ink-secondary'
-                  }`}
-                >
-                  <span className="font-mono text-[11px] font-medium tabular-nums">
-                    {frame.code}
-                  </span>
-                  <span className="mt-0.5 text-[13px] font-medium leading-snug">
-                    {frame.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+            <span>Explore solutions</span>
+          </a>
+        </motion.div>
+      </motion.div>
+
+      <div className="relative z-10 w-full px-5 pb-8 pt-6 sm:px-8 sm:pb-10">
+        <motion.div
+          style={{ y: metricY }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto grid max-w-[860px] grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 sm:gap-8"
+        >
+          {HERO_METRICS.map((item) => {
+            const Icon = METRIC_ICONS[item.icon];
+            return (
+              <div
+                key={item.label}
+                className="group flex flex-col items-center text-center"
+              >
+                <Icon
+                  className="mb-2.5 h-[22px] w-[22px] text-white/80 transition-colors group-hover:text-sage-400"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span className="text-[28px] font-semibold leading-none tracking-[-0.02em] text-white tabular-nums sm:text-[31px]">
+                  {item.value}
+                </span>
+                <span className="mt-2 text-[12.5px] font-normal text-white/64">
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
+        </motion.div>
+
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? 'Resume background animation' : 'Pause background animation'}
+          title={paused ? 'Resume animation' : 'Pause animation'}
+          className="absolute bottom-6 left-5 hidden h-10 w-10 items-center justify-center rounded-full border border-white/22 bg-white/[0.08] text-white/85 backdrop-blur-sm transition-colors hover:bg-white/[0.16] hover:text-white sm:flex sm:left-7 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
+        >
+          {paused ? (
+            <Play className="h-3.5 w-3.5 translate-x-[0.5px]" strokeWidth={1.8} />
+          ) : (
+            <Pause className="h-3.5 w-3.5" strokeWidth={1.8} />
+          )}
+        </button>
+
+        <a
+          href="#overview"
+          aria-label="Scroll to company overview"
+          className="absolute bottom-6 right-5 hidden h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/[0.06] text-white/95 backdrop-blur-sm transition-all hover:border-white/70 hover:bg-white/[0.16] hover:text-white sm:flex sm:right-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
+        >
+          <ArrowDown className="h-4 w-4" strokeWidth={1.7} />
+        </a>
       </div>
     </section>
   );
