@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="22" fill="#F8F9F7" />
+  <circle cx="24" cy="18" r="5" fill="#5B8DB1" />
+  <circle cx="24" cy="29.5" r="3.4" fill="#4D7EA3" />
+  <circle cx="34.5" cy="24.5" r="3.8" fill="#233B54" />
+  <g stroke="#F8F9F7" stroke-width="1.8" stroke-linejoin="round">
+    <polygon points="50,56 50,21 19.7,38.5" fill="#63975C" />
+    <polygon points="50,56 19.7,38.5 19.7,73.5" fill="#7AB072" />
+    <polygon points="50,56 50,21 80.3,38.5" fill="#10263E" />
+    <polygon points="50,56 80.3,38.5 80.3,73.5" fill="#E3E7EA" />
+    <polygon points="50,56 80.3,73.5 50,91" fill="#C9CFD5" />
+    <polygon points="50,56 50,91 19.7,73.5" fill="#ECEFF1" />
+  </g>
+</svg>
