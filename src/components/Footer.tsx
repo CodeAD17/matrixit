@@ -3,7 +3,7 @@ import { MatrixLogo } from './MatrixLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#040a12] py-14 text-white">
+    <footer className="border-t border-white/[0.1] bg-black py-14 text-white">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div className="max-w-[360px]">

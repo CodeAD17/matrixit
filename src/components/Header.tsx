@@ -33,13 +33,13 @@ export function Header() {
           aria-label={`${BRAND.name} — Home`}
           className={`flex h-11 shrink-0 items-center gap-2.5 rounded-full pl-2.5 pr-4 transition-all duration-300 ${
             scrolled
-              ? 'bg-[#091523] border border-white/15 shadow-[0_12px_34px_rgba(0,0,0,0.4)]'
+              ? 'bg-[#0a0a0a] border border-white/16 shadow-[0_12px_34px_rgba(0,0,0,0.75)]'
               : 'bg-white/95 ring-1 ring-navy-800/8 shadow-[0_6px_24px_rgba(5,12,21,0.12)]'
           } hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400`}
         >
           <MatrixMark
             className="h-[26px] w-[26px] shrink-0"
-            strokeColor={scrolled ? '#091523' : '#FFFFFF'}
+            strokeColor={scrolled ? '#0a0a0a' : '#FFFFFF'}
             tone={scrolled ? 'light' : 'dark'}
           />
           <span className="flex flex-col leading-none">
@@ -64,7 +64,7 @@ export function Header() {
           aria-label="Primary navigation"
           className={`hidden md:flex h-11 items-center gap-1 rounded-full px-2 transition-all duration-300 ${
             scrolled
-              ? 'bg-[#091523] border border-white/15 shadow-[0_12px_34px_rgba(0,0,0,0.4)]'
+              ? 'bg-[#0a0a0a] border border-white/16 shadow-[0_12px_34px_rgba(0,0,0,0.75)]'
               : 'bg-white/92 ring-1 ring-navy-800/8 shadow-[0_6px_24px_rgba(5,12,21,0.10)]'
           }`}
         >
@@ -107,7 +107,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 ${
               scrolled
-                ? 'bg-[#091523] border border-white/15 text-white'
+                ? 'bg-[#0a0a0a] border border-white/16 text-white'
                 : 'bg-white/95 ring-1 ring-navy-800/10 text-navy-800 shadow-[0_6px_24px_rgba(5,12,21,0.12)]'
             }`}
           >
@@ -124,7 +124,7 @@ export function Header() {
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Mobile navigation"
-            className="glass-panel-strong pointer-events-auto mx-auto mt-3 max-w-[420px] rounded-2xl p-2 md:hidden"
+            className="oled-card pointer-events-auto mx-auto mt-3 max-w-[420px] rounded-2xl p-2 md:hidden"
           >
             <div className="flex flex-col">
               {NAV_LINKS.map((link) => (

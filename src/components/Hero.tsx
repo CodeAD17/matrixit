@@ -53,7 +53,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(220,232,240,0.03) 0%, rgba(6,14,24,0.06) 40%, rgba(4,10,18,0.34) 76%, rgba(4,9,16,0.82) 100%)',
+              'linear-gradient(to bottom, rgba(220,232,240,0.03) 0%, rgba(0,0,0,0.04) 42%, rgba(0,0,0,0.45) 78%, #000000 100%)',
           }}
         />
         <div className="matrix-grain absolute inset-0 opacity-20" />

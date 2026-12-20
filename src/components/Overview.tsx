@@ -1,6 +1,6 @@
 'use client';
 
-import { Compass, Layers, Target } from 'lucide-react';
+import { Compass, Target } from 'lucide-react';
 import { motion } from 'motion/react';
 import { APPROACH_STEPS, CORE_VALUES, VISION_MISSION } from '@/data/matrix';
 import { MatrixLogo } from './MatrixLogo';
@@ -11,32 +11,10 @@ export function Overview() {
   return (
     <section
       id="overview"
-      className="relative overflow-hidden bg-[#060f1a] py-24 sm:py-32 text-white"
+      className="relative bg-black py-24 sm:py-32 text-white border-t border-white/[0.08]"
     >
-      {/* Rich subsurface lighting behind frosted glass panels */}
-      <div
-        className="arch-grid-dark pointer-events-none absolute inset-0 opacity-75"
-        aria-hidden="true"
-        style={{
-          maskImage: 'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -left-24 top-12 h-[420px] w-[420px] rounded-full bg-sage-500/24 blur-[120px] animate-glow-drift"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-24 top-28 h-[460px] w-[460px] rounded-full bg-steel-500/26 blur-[130px] animate-glow-drift-delayed"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute left-1/3 bottom-0 h-[340px] w-[520px] rounded-full bg-[#1a4369]/30 blur-[120px]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,24 +22,24 @@ export function Overview() {
             transition={{ duration: 0.55, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="mb-7">
+            <div className="mb-8">
               <MatrixLogo tone="light" showDescriptor />
             </div>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-[#0b1726] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-mist uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage-400" aria-hidden="true" />
+            <div className="mb-5 inline-flex items-center gap-2 text-[11.5px] font-mono font-medium tracking-[0.16em] text-sage-400 uppercase">
+              <span className="h-[6px] w-[6px] rounded-full bg-sage-400" aria-hidden="true" />
               Company Overview
-            </span>
+            </div>
 
-            <h2 className="font-pixel mt-5 text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+            <h2 className="font-pixel text-[clamp(2.1rem,3.8vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.02em] text-white">
               Digital systems &amp; physical space, unified.
             </h2>
 
-            <p className="mt-6 max-w-[540px] text-[16px] leading-[1.68] text-white/75 sm:text-[16.5px]">
+            <p className="mt-6 max-w-[540px] text-[16px] leading-[1.7] text-[#a6b0ba] sm:text-[16.5px]">
               {VISION_MISSION.overview}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-2">
+            <div className="mt-9 flex flex-wrap gap-2">
               {[
                 'Software & Apps',
                 'Digital Growth',
@@ -72,7 +50,7 @@ export function Overview() {
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center rounded-full border border-white/12 bg-[#0b1726] px-3.5 py-1 text-[12.5px] font-medium text-white/85"
+                  className="inline-flex items-center rounded-full border border-white/[0.14] bg-[#080808] px-3.5 py-1 text-[12px] font-medium text-white/82"
                 >
                   {tag}
                 </span>
@@ -80,55 +58,70 @@ export function Overview() {
             </div>
           </motion.div>
 
+          {/* Architectural left-accented Mission & Vision monoliths */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-            className="flex flex-col gap-5 lg:col-span-6"
+            className="flex flex-col gap-6 lg:col-span-6 lg:pt-6"
           >
-            <div className="glass-panel rounded-2xl p-7">
+            <div className="relative rounded-2xl border border-white/[0.1] bg-[#080808] p-8 pl-9">
+              <span
+                className="absolute left-0 top-7 bottom-7 w-[2px] rounded-full bg-sage-400"
+                aria-hidden="true"
+              />
               <div className="flex items-center gap-2.5 text-sage-400">
-                <Target className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
-                <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] uppercase">
-                  Our Mission
+                <Target className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  Mission
                 </span>
               </div>
-              <p className="mt-3.5 text-[15px] leading-[1.65] text-white/82">
+              <p className="mt-4 text-[15.5px] leading-[1.68] text-white/86">
                 {VISION_MISSION.mission}
               </p>
             </div>
 
-            <div className="glass-panel rounded-2xl p-7 border-steel-400/25">
+            <div className="relative rounded-2xl border border-white/[0.1] bg-[#080808] p-8 pl-9">
+              <span
+                className="absolute left-0 top-7 bottom-7 w-[2px] rounded-full bg-steel-400"
+                aria-hidden="true"
+              />
               <div className="flex items-center gap-2.5 text-steel-400">
-                <Compass className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
-                <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] uppercase">
-                  Our Vision
+                <Compass className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  Vision
                 </span>
               </div>
-              <p className="mt-3.5 text-[15px] leading-[1.65] text-white/82">
+              <p className="mt-4 text-[15.5px] leading-[1.68] text-white/86">
                 {VISION_MISSION.vision}
               </p>
             </div>
           </motion.div>
         </div>
 
-        <div className="mt-20 border-t border-white/10 pt-14">
-          <div className="mb-9 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        {/* Connected horizontal execution axis */}
+        <div className="mt-28 border-t border-white/[0.08] pt-16">
+          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] text-sage-400 uppercase">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage-400 uppercase">
                 Delivery Approach
               </span>
-              <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">
+              <h3 className="mt-2 text-[24px] font-semibold tracking-[-0.025em] text-white sm:text-[28px]">
                 From scoping to long-term operational care
               </h3>
             </div>
-            <p className="max-w-[360px] text-[14px] leading-[1.55] text-white/62">
-              One accountable process connecting software teams, network engineers, procurement, and site execution.
+            <p className="max-w-[360px] text-[14px] leading-[1.6] text-[#98a2ad]">
+              One accountable timeline connecting software teams, network engineers, procurement, and site execution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+            {/* Horizontal connecting spine on desktop */}
+            <div
+              className="pointer-events-none absolute left-3 right-3 top-[17px] hidden h-px bg-gradient-to-r from-sage-400/70 via-white/20 to-steel-400/70 lg:block"
+              aria-hidden="true"
+            />
             {APPROACH_STEPS.map((item, idx) => (
               <motion.div
                 key={item.step}
@@ -136,19 +129,15 @@ export function Overview() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
-                className="glass-tile group relative rounded-2xl p-6 transition-colors"
+                className="group relative flex flex-col"
               >
-                <span
-                  className="pointer-events-none absolute inset-x-4 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-sage-400 to-steel-400 transition-transform duration-300 group-hover:scale-x-100 rounded-full"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-[12px] font-semibold text-steel-400">
+                <div className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black font-mono text-[11.5px] font-semibold text-white transition-colors group-hover:border-sage-400 group-hover:text-sage-400">
                   {item.step}
-                </span>
-                <h4 className="mt-2.5 text-[17px] font-semibold tracking-[-0.01em] text-white">
+                </div>
+                <h4 className="mt-5 text-[17.5px] font-semibold tracking-[-0.015em] text-white">
                   {item.title}
                 </h4>
-                <p className="mt-2 text-[14px] leading-[1.6] text-white/68">
+                <p className="mt-2 text-[14px] leading-[1.62] text-[#98a2ad]">
                   {item.detail}
                 </p>
               </motion.div>
@@ -156,19 +145,22 @@ export function Overview() {
           </div>
         </div>
 
-        <div className="glass-panel mt-16 rounded-3xl p-7 sm:p-9">
-          <div className="mb-7 flex items-center gap-2 text-white">
-            <Layers className="h-4.5 w-4.5 text-sage-400" strokeWidth={1.8} aria-hidden="true" />
-            <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] uppercase text-white/75">
+        {/* Minimal open hairline Core Values band */}
+        <div className="mt-24 border-y border-white/[0.1] py-12">
+          <div className="mb-8 flex items-center justify-between">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-white/55 uppercase">
               Core Values
             </span>
+            <span className="font-mono text-[11px] text-white/35">05 Principles</span>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {CORE_VALUES.map((val) => (
+          <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+            {CORE_VALUES.map((val, idx) => (
               <div key={val.title} className="flex flex-col">
-                <span className="mb-3 h-[2px] w-7 bg-sage-400/85" aria-hidden="true" />
-                <h4 className="text-[15px] font-semibold text-white">{val.title}</h4>
-                <p className="mt-1.5 text-[13.5px] leading-[1.55] text-white/66">
+                <span className="font-mono text-[11px] text-sage-400/85 mb-2 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h4 className="text-[15.5px] font-semibold text-white">{val.title}</h4>
+                <p className="mt-1.5 text-[13.5px] leading-[1.58] text-[#98a2ad]">
                   {val.description}
                 </p>
               </div>
