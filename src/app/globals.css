@@ -32,7 +32,7 @@
   html {
     scroll-behavior: smooth;
     background-color: #050c15;
-    color: #10263e;
+    color: #eef4f8;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -41,13 +41,43 @@
   body {
     overflow-x: clip;
     font-family: var(--font-sans);
-    background-color: #f7f8f6;
+    background-color: #050c15;
+    color: #eef4f8;
   }
 
   ::selection {
-    background-color: rgba(105, 157, 98, 0.28);
-    color: #0a1828;
+    background-color: rgba(130, 183, 122, 0.34);
+    color: #ffffff;
   }
+}
+
+/* Solid matte dark elevated surface system (no frosted-glass blur) */
+.glass-panel {
+  background: #0b1726;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(2, 6, 12, 0.35);
+}
+
+.glass-panel-strong {
+  background: #0d1b2c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 56px rgba(2, 6, 12, 0.45);
+}
+
+.glass-panel-accent {
+  background: #0d1f26;
+  border: 1px solid rgba(130, 183, 122, 0.36);
+  box-shadow: 0 20px 50px rgba(2, 6, 12, 0.42);
+}
+
+.glass-tile {
+  background: #0a1522;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-tile:hover {
+  background: #0f1f32;
+  border-color: rgba(130, 183, 122, 0.38);
 }
 
 .font-pixel {

@@ -13,14 +13,14 @@ export function VisualMarquee({ onJumpToService }: VisualMarqueeProps) {
   return (
     <section
       aria-label="Visual capabilities gallery"
-      className="relative overflow-hidden bg-navy-950 py-14 sm:py-18 text-white border-y border-white/10"
+      className="relative overflow-hidden bg-[#040a12] py-14 sm:py-18 text-white border-y border-white/10"
     >
       <div
-        className="pointer-events-none absolute left-1/4 top-0 h-44 w-72 rounded-full bg-sage-500/18 blur-[80px] animate-glow-drift"
+        className="pointer-events-none absolute left-1/4 top-0 h-56 w-80 rounded-full bg-sage-500/22 blur-[95px] animate-glow-drift"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-1/4 bottom-0 h-44 w-72 rounded-full bg-steel-500/18 blur-[80px] animate-glow-drift-delayed"
+        className="pointer-events-none absolute right-1/4 bottom-0 h-56 w-80 rounded-full bg-steel-500/22 blur-[95px] animate-glow-drift-delayed"
         aria-hidden="true"
       />
 
@@ -68,10 +68,10 @@ export function VisualMarquee({ onJumpToService }: VisualMarqueeProps) {
                       'linear-gradient(to top, rgba(5,12,21,0.88) 0%, rgba(5,12,21,0.18) 55%, rgba(5,12,21,0.04) 100%)',
                   }}
                 />
-                <span className="absolute left-3.5 top-3 rounded-full border border-white/20 bg-navy-950/75 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-sage-400 backdrop-blur-sm">
+                <span className="absolute left-3.5 top-3 rounded-full border border-white/20 bg-navy-950/90 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-[0.06em] text-sage-400">
                   {item.number}
                 </span>
-                <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-navy-950/60 text-white/80 opacity-0 transition-all duration-200 group-hover:opacity-100 backdrop-blur-sm">
+                <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-navy-950/85 text-white/80 opacity-0 transition-all duration-200 group-hover:opacity-100">
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-4">

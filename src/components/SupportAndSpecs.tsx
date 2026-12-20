@@ -17,32 +17,30 @@ export function SupportAndSpecs({
   return (
     <section
       id="amc"
-      className="relative overflow-hidden bg-[#07111c] py-24 sm:py-32 text-white"
+      className="relative overflow-hidden bg-[#050d17] py-24 sm:py-32 text-white border-t border-white/10"
     >
       <div className="arch-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
       <AmbientNetworkCanvas className="opacity-70" />
       <div
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full opacity-22 blur-[96px] animate-glow-drift"
-        style={{ background: '#699d62' }}
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-sage-500/25 blur-[110px] animate-glow-drift"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-20 -right-24 h-80 w-80 rounded-full opacity-22 blur-[96px] animate-glow-drift-delayed"
-        style={{ background: '#5b8db1' }}
+        className="pointer-events-none absolute -top-20 -right-24 h-96 w-96 rounded-full bg-steel-500/25 blur-[110px] animate-glow-drift-delayed"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-mist uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-[#0b1726] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-mist uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-sage-400" aria-hidden="true" />
               Annual Maintenance Contracts
             </span>
             <h2 className="font-pixel mt-5 text-[clamp(2rem,3.6vw,3.05rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
               Protected uptime, year-round.
             </h2>
-            <p className="mt-4 max-w-[540px] text-[15.5px] leading-[1.6] text-white/70">
+            <p className="mt-4 max-w-[540px] text-[15.5px] leading-[1.6] text-white/72">
               Compare our IT hardware and air-conditioning AMC options—engineered to prevent unplanned downtime across offices, campuses, and facilities.
             </p>
           </div>
@@ -50,7 +48,7 @@ export function SupportAndSpecs({
           <div
             role="tablist"
             aria-label="AMC plan category"
-            className="inline-flex w-fit rounded-full border border-white/12 bg-white/[0.05] p-1"
+            className="glass-panel inline-flex w-fit rounded-full p-1"
           >
             <button
               type="button"
@@ -106,9 +104,7 @@ export function SupportAndSpecs({
               <div
                 key={plan.name}
                 className={`flex flex-col justify-between rounded-3xl p-8 transition-colors ${
-                  plan.highlighted
-                    ? 'border border-sage-400/40 bg-gradient-to-b from-white/[0.08] to-white/[0.03] shadow-[0_24px_60px_rgba(0,0,0,0.28)]'
-                    : 'border border-white/12 bg-white/[0.03]'
+                  plan.highlighted ? 'glass-panel-accent' : 'glass-panel'
                 }`}
               >
                 <div>
@@ -116,8 +112,8 @@ export function SupportAndSpecs({
                     <span
                       className={`inline-flex rounded-full px-3 py-1 text-[11.5px] font-medium tracking-[0.04em] uppercase ${
                         plan.highlighted
-                          ? 'bg-sage-500/20 text-sage-400 border border-sage-400/30'
-                          : 'bg-white/[0.06] text-white/70 border border-white/12'
+                          ? 'bg-sage-500/20 text-sage-400 border border-sage-400/35'
+                          : 'bg-white/[0.06] text-white/72 border border-white/14'
                       }`}
                     >
                       {plan.badge}
@@ -127,13 +123,13 @@ export function SupportAndSpecs({
                   <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.02em] text-white">
                     {plan.name}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-white/70">
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-white/72">
                     {plan.summary}
                   </p>
 
-                  <ul className="mt-7 space-y-3.5 border-t border-white/10 pt-6">
+                  <ul className="mt-7 space-y-3.5 border-t border-white/12 pt-6">
                     {plan.points.map((point) => (
-                      <li key={point} className="flex items-start gap-3 text-[14px] text-white/86">
+                      <li key={point} className="flex items-start gap-3 text-[14px] text-white/88">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-500/20 text-sage-400">
                           <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                         </span>
@@ -156,7 +152,7 @@ export function SupportAndSpecs({
                     className={`w-full rounded-full px-5 py-3 text-[13.5px] font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 ${
                       plan.highlighted
                         ? 'bg-white text-navy-900 hover:bg-mist'
-                        : 'border border-white/20 bg-transparent text-white hover:bg-white/10'
+                        : 'border border-white/22 bg-white/[0.04] text-white hover:bg-white/[0.12]'
                     }`}
                   >
                     Enquire for {plan.name.split(' ')[0]} plan
@@ -172,7 +168,7 @@ export function SupportAndSpecs({
             <span className="font-mono text-[11.5px] tracking-[0.12em] text-steel-200/75 uppercase">
               OEM Warranty &amp; Material Ecosystem
             </span>
-            <span className="text-[13px] text-white/55">
+            <span className="text-[13px] text-white/58">
               24 / 22 / 18 Gauge GI · AutoCAD CFM/CMH Duct Design · Cat5e / Cat6 / Cat7 / Fibre
             </span>
           </div>
@@ -190,10 +186,10 @@ export function SupportAndSpecs({
               {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((brand, idx) => (
                 <span
                   key={`${brand}-${idx}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-[13px] font-medium tracking-[0.06em] text-white/75 transition-colors hover:border-sage-400/40 hover:text-white"
+                  className="glass-tile inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[13px] font-medium tracking-[0.06em] text-white/80 transition-colors hover:text-white"
                 >
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 0 ? 'bg-sage-400/80' : 'bg-steel-400/80'}`}
+                    className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 0 ? 'bg-sage-400/85' : 'bg-steel-400/85'}`}
                     aria-hidden="true"
                   />
                   {brand}
